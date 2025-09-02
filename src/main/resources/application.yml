@@ -1,0 +1,52 @@
+server:
+  port: 9090
+
+spring:
+  datasource:
+    url: jdbc:mysql://localhost:3306/blog_app_apis
+    username: root
+    password: root
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  jpa:
+    show-sql: true
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        show-sql: true
+        dialect: org.hibernate.dialect.MySQL8Dialect
+        jdbc.batch-size: 100
+
+  application:
+    name: BLOG-SERVICE
+
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 10MB
+  security:
+    user:
+      name: nitya
+      password: nitya
+      roles: ADMIN
+
+project:
+  image: images/
+
+
+logging:
+  level:
+    org:
+      springframework:
+        security: DEBUG
+#spring:
+#  security:
+#    user:
+#      name: nitya
+#      password: nitya
+#      roles: ADMIN
+
+app:
+  jwtSecret: mySecretKey$$_259@11_should_be_32+_chars!
+  jwtExpirationMs: 86400000 # 24 hours
