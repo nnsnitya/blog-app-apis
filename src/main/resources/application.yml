@@ -50,3 +50,9 @@ logging:
 app:
   jwtSecret: mySecretKey$$_259@11_should_be_32+_chars!
   jwtExpirationMs: 86400000 # 24 hours
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"
